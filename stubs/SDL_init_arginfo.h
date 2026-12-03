@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 6cce31b758a2df5373e13f00f063aeee891afbb8 */
+ * Stub hash: 81be16a5b22212a3a8d3ef4cbf70d8e25b04c822 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_Init, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, flags, IS_LONG, 0)
@@ -25,6 +25,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_ClearError, 0, 0, _IS_BOOL, 
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_GetVersion, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_memcpy, 0, 3, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, dst, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, src, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, len, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_SetHint, 0, 2, _IS_BOOL, 0)
@@ -67,6 +73,7 @@ ZEND_FUNCTION(SDL_Quit);
 ZEND_FUNCTION(SDL_GetError);
 ZEND_FUNCTION(SDL_ClearError);
 ZEND_FUNCTION(SDL_GetVersion);
+ZEND_FUNCTION(SDL_memcpy);
 ZEND_FUNCTION(SDL_SetHint);
 ZEND_FUNCTION(SDL_PumpEvents);
 ZEND_FUNCTION(SDL_PollEvent);
@@ -85,6 +92,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(SDL_GetError, arginfo_SDL_GetError)
 	ZEND_FE(SDL_ClearError, arginfo_SDL_ClearError)
 	ZEND_FE(SDL_GetVersion, arginfo_SDL_GetVersion)
+	ZEND_FE(SDL_memcpy, arginfo_SDL_memcpy)
 	ZEND_FE(SDL_SetHint, arginfo_SDL_SetHint)
 	ZEND_FE(SDL_PumpEvents, arginfo_SDL_PumpEvents)
 	ZEND_FE(SDL_PollEvent, arginfo_SDL_PollEvent)

@@ -340,6 +340,24 @@ ZEND_FUNCTION(SDL_GetError)
 	RETURN_STRING(error != NULL ? error : "");
 }
 
+ZEND_FUNCTION(SDL_memcpy)
+{
+	zend_long dst, src, len;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(dst)
+		Z_PARAM_LONG(src)
+		Z_PARAM_LONG(len)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!SDL3_PROBE_OFF("sdl3-memcpy-null-address") && (len != 0 && (dst == 0 || src == 0))) {
+		zend_argument_value_error(dst == 0 ? 1 : 2, "must not be the address 0 when $len is not 0"); /* binding:sdl3-memcpy-null-address */
+		RETURN_THROWS();
+	}
+
+	RETURN_LONG((zend_long) (uintptr_t) SDL_memcpy((void *) (uintptr_t) dst, (const void *) (uintptr_t) src, (size_t) len));
+}
+
 ZEND_FUNCTION(SDL_ClearError)
 {
 	ZEND_PARSE_PARAMETERS_NONE();

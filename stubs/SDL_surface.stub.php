@@ -237,6 +237,12 @@ function SDL_CreateSurface(int $width, int $height, int $format): ?SDL_Surface {
 /** A new surface holding $surface's pixels in $format; $surface is unchanged. */
 function SDL_ConvertSurface(SDL_Surface $surface, int $format): ?SDL_Surface {}
 
+/**
+ * Converts $width by $height pixels at the address $src, rows $src_pitch bytes apart in $src_format, into the address
+ * $dst, rows $dst_pitch bytes apart in $dst_format. Both addresses are trusted; SDL answers false for the address 0.
+ */
+function SDL_ConvertPixels(int $width, int $height, int $src_format, int $src, int $src_pitch, int $dst_format, int $dst, int $dst_pitch): bool {}
+
 /** $alpha is an Uint8: its low 8 bits are used. */
 function SDL_SetSurfaceAlphaMod(SDL_Surface $surface, int $alpha): bool {}
 

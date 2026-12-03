@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 3fe07c88d99b87c7297dd29ad749eca81aafac2a */
+ * Stub hash: 59d3d7525547096fe3b797fd305a380de84c2747 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_SDL_IOFromFile, 0, 2, SDL_IOStream, 1)
 	ZEND_ARG_TYPE_INFO(0, file, IS_STRING, 0)
@@ -121,6 +121,17 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_SDL_ConvertSurface, 0, 2, SDL_Sur
 	ZEND_ARG_TYPE_INFO(0, format, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_ConvertPixels, 0, 8, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, src_format, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, src, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, src_pitch, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, dst_format, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, dst, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, dst_pitch, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_SetSurfaceAlphaMod, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, surface, SDL_Surface, 0)
 	ZEND_ARG_TYPE_INFO(0, alpha, IS_LONG, 0)
@@ -209,6 +220,7 @@ ZEND_FUNCTION(SDL_GetSurfaceClipRect);
 ZEND_FUNCTION(SDL_FillSurfaceRect);
 ZEND_FUNCTION(SDL_CreateSurface);
 ZEND_FUNCTION(SDL_ConvertSurface);
+ZEND_FUNCTION(SDL_ConvertPixels);
 ZEND_FUNCTION(SDL_SetSurfaceAlphaMod);
 ZEND_FUNCTION(SDL_GetSurfaceAlphaMod);
 ZEND_FUNCTION(SDL_SetSurfaceColorMod);
@@ -253,6 +265,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(SDL_FillSurfaceRect, arginfo_SDL_FillSurfaceRect)
 	ZEND_FE(SDL_CreateSurface, arginfo_SDL_CreateSurface)
 	ZEND_FE(SDL_ConvertSurface, arginfo_SDL_ConvertSurface)
+	ZEND_FE(SDL_ConvertPixels, arginfo_SDL_ConvertPixels)
 	ZEND_FE(SDL_SetSurfaceAlphaMod, arginfo_SDL_SetSurfaceAlphaMod)
 	ZEND_FE(SDL_GetSurfaceAlphaMod, arginfo_SDL_GetSurfaceAlphaMod)
 	ZEND_FE(SDL_SetSurfaceColorMod, arginfo_SDL_SetSurfaceColorMod)

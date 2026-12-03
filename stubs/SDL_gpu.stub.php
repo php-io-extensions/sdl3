@@ -174,6 +174,9 @@ function SDL_BindGPUVertexBuffers(SDL_GPURenderPass $render_pass, int $first_slo
 function SDL_BindGPUIndexBuffer(SDL_GPURenderPass $render_pass, SDL_GPUBufferBinding $binding, int $index_element_size): void {}
 
 /** $num_bindings past the list is a ValueError. */
+function SDL_BindGPUVertexSamplers(SDL_GPURenderPass $render_pass, int $first_slot, array $texture_sampler_bindings, int $num_bindings): void {}
+
+/** $num_bindings past the list is a ValueError. */
 function SDL_BindGPUFragmentSamplers(SDL_GPURenderPass $render_pass, int $first_slot, array $texture_sampler_bindings, int $num_bindings): void {}
 
 function SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer $command_buffer, int $slot_index, string $data, int $length): void {}

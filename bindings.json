@@ -21,7 +21,8 @@
     "sdl3-write-io-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
     "sdl3-list-count": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/ListCountTest.php"},
     "sdl3-compute-uniform-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
-    "sdl3-geometry-raw-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"}
+    "sdl3-geometry-raw-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
+    "sdl3-memcpy-null-address": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullAddressTest.php"}
   },
   "typemap": {
     "SDL_EGLDisplay": ["int"],

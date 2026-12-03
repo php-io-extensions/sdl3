@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-03
+
+* **`SDL_ConvertPixels`** bound 1:1 (SDL_surface.h, in 3.2) in `stubs/SDL_surface.stub.php`, after `SDL_ConvertSurface`: `$width` by `$height` pixels from one trusted address to another, each with its format and row pitch; formats are ints, as `SDL_ConvertSurface` takes them. No refusal: SDL answers false with "Parameter 'src' is invalid" or "Parameter 'dst' is invalid" for the address 0, and does not crash under libgmalloc. `tests/ConvertPixelsTest.php` converts a 2x2 RGBA32 surface into a 4x2 BGRA32 one at its own pitch and reads B, G, R, A and the columns it left alone, and checks SDL's answer for the address 0 on each side. [bindings](api/bindings.md)
+
+* **`SDL_memcpy`** bound 1:1 (SDL_stdinc.h, in 3.2) in `stubs/SDL_init.stub.php`, after Angel's `sdl3-memcpy-null-address` site: copies `$len` bytes between two trusted addresses and answers the destination. The address 0 with a length above 0 is refused: SDL_memcpy is the C library's memcpy, which dereferences it. `tests/MemcpyTest.php` copies a filled surface's pixels into another and reads both back, copies nothing at length 0, and checks the refusal. `tests/Probes/NullAddressTest.php`: each address refused with the site on, SIGSEGV with it off. [bindings](api/bindings.md)
+
+## 2026-12-02
+
+* **`SDL_BindGPUVertexSamplers`** bound 1:1 (SDL_gpu.h, in 3.2), the vertex twin of `SDL_BindGPUFragmentSamplers`: a list of `SDL_GPUTextureSamplerBinding`, its count the next parameter, a count past the list refused by the existing site `sdl3-list-count`; no new site. `tests/GpuVertexSamplerTest.php` binds a texture and sampler in a render pass and checks the list's class and count. 120 passed and 10 skipped on Homebrew PHP 8.4 NTS and ZTS.
+
 ## 2026-11-19
 
 * **`SDL_RenderGeometryRaw`** bound 1:1 (SDL_render.h, in 3.2), after Angel's `typemap` entries for `float*` and `SDL_FColor*` and the `sdl3-geometry-raw-length` site. Each array is a packed string or an address. A string must hold `(count - 1) * stride + element` bytes (8 for a position or texture coordinate, 16 for an `SDL_FColor`, `size_indices` for an index) and have a stride of 0 or more; an address is trusted. `tests/RendererTest.php` draws a triangle with corner colours, then by 16-bit index with one colour at stride 0, and checks three refusals; it fails with the call made one vertex short. `tests/Probes/LengthTest.php`: 65,535 vertices read from a 2-byte string are refused with the site on, and fault under libgmalloc with it off. 118 passed and 10 skipped on Homebrew PHP 8.4.27 NTS and ZTS (the skip added is the probe, which needs a probe build); all 8 probes pass on a probe build. Not yet built on Linux.

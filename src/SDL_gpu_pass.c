@@ -388,6 +388,52 @@ ZEND_FUNCTION(SDL_BindGPUIndexBuffer)
 	sdl3_scratch_free(&scratch);
 }
 
+ZEND_FUNCTION(SDL_BindGPUVertexSamplers)
+{
+	zval *pass_zv, *bindings_zv, *item;
+	zend_long first_slot;
+	SDL_GPURenderPass *pass;
+	sdl3_scratch scratch;
+	uint32_t count, index;
+	SDL_GPUTextureSamplerBinding *bindings = NULL;
+	zend_long num_bindings;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJECT_OF_CLASS(pass_zv, sdl3_ce_SDL_GPURenderPass)
+		Z_PARAM_LONG(first_slot)
+		Z_PARAM_ARRAY(bindings_zv)
+		Z_PARAM_LONG(num_bindings)
+	ZEND_PARSE_PARAMETERS_END();
+
+	pass = sdl3_handle_ptr(pass_zv, sdl3_ce_SDL_GPURenderPass, 1);
+	if (EG(exception)) {
+		RETURN_THROWS();
+	}
+
+	count = zend_hash_num_elements(Z_ARRVAL_P(bindings_zv));
+	if (!sdl3_list_count(num_bindings, count, 4, 3)) {
+		RETURN_THROWS();
+	}
+	sdl3_scratch_init(&scratch);
+	if (count > 0) {
+		bindings = sdl3_scratch_alloc(&scratch, sizeof(SDL_GPUTextureSamplerBinding) * count);
+		index = 0;
+		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(bindings_zv), item) {
+			if (!sdl3_list_element(item, sdl3_ce_SDL_GPUTextureSamplerBinding, 3)) {
+				sdl3_scratch_free(&scratch);
+				RETURN_THROWS();
+			}
+			if (!sdl3_SDL_GPUTextureSamplerBinding_from(Z_OBJ_P(item), &bindings[index], &scratch)) {
+				sdl3_scratch_free(&scratch);
+				RETURN_THROWS();
+			}
+			index++;
+		} ZEND_HASH_FOREACH_END();
+	}
+	SDL_BindGPUVertexSamplers(pass, (Uint32) first_slot, bindings, (Uint32) num_bindings);
+	sdl3_scratch_free(&scratch);
+}
+
 ZEND_FUNCTION(SDL_BindGPUFragmentSamplers)
 {
 	zval *pass_zv, *bindings_zv, *item;

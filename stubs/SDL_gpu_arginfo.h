@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 3eaf7d02d25ba4e50ca3632d947b37b740bfdd96 */
+ * Stub hash: d90c5a51d57edb097cf6e916e4d872da25a9fd9a */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_SDL_CreateGPUDevice, 0, 3, SDL_GPUDevice, 1)
 	ZEND_ARG_TYPE_INFO(0, format_flags, IS_LONG, 0)
@@ -207,12 +207,14 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_BindGPUIndexBuffer, 0, 3, IS
 	ZEND_ARG_TYPE_INFO(0, index_element_size, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_BindGPUFragmentSamplers, 0, 4, IS_VOID, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_BindGPUVertexSamplers, 0, 4, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, render_pass, SDL_GPURenderPass, 0)
 	ZEND_ARG_TYPE_INFO(0, first_slot, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, texture_sampler_bindings, IS_ARRAY, 0)
 	ZEND_ARG_TYPE_INFO(0, num_bindings, IS_LONG, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_SDL_BindGPUFragmentSamplers arginfo_SDL_BindGPUVertexSamplers
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_SDL_PushGPUVertexUniformData, 0, 4, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, command_buffer, SDL_GPUCommandBuffer, 0)
@@ -495,6 +497,7 @@ ZEND_FUNCTION(SDL_SetGPUScissor);
 ZEND_FUNCTION(SDL_SetGPUStencilReference);
 ZEND_FUNCTION(SDL_BindGPUVertexBuffers);
 ZEND_FUNCTION(SDL_BindGPUIndexBuffer);
+ZEND_FUNCTION(SDL_BindGPUVertexSamplers);
 ZEND_FUNCTION(SDL_BindGPUFragmentSamplers);
 ZEND_FUNCTION(SDL_PushGPUVertexUniformData);
 ZEND_FUNCTION(SDL_PushGPUFragmentUniformData);
@@ -596,6 +599,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(SDL_SetGPUStencilReference, arginfo_SDL_SetGPUStencilReference)
 	ZEND_FE(SDL_BindGPUVertexBuffers, arginfo_SDL_BindGPUVertexBuffers)
 	ZEND_FE(SDL_BindGPUIndexBuffer, arginfo_SDL_BindGPUIndexBuffer)
+	ZEND_FE(SDL_BindGPUVertexSamplers, arginfo_SDL_BindGPUVertexSamplers)
 	ZEND_FE(SDL_BindGPUFragmentSamplers, arginfo_SDL_BindGPUFragmentSamplers)
 	ZEND_FE(SDL_PushGPUVertexUniformData, arginfo_SDL_PushGPUVertexUniformData)
 	ZEND_FE(SDL_PushGPUFragmentUniformData, arginfo_SDL_PushGPUFragmentUniformData)

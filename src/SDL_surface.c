@@ -660,6 +660,24 @@ ZEND_FUNCTION(SDL_ConvertSurface)
 	sdl3_box(return_value, SDL_ConvertSurface(surface, (SDL_PixelFormat) format), sdl3_ce_SDL_Surface);
 }
 
+ZEND_FUNCTION(SDL_ConvertPixels)
+{
+	zend_long width, height, src_format, src, src_pitch, dst_format, dst, dst_pitch;
+
+	ZEND_PARSE_PARAMETERS_START(8, 8)
+		Z_PARAM_LONG(width)
+		Z_PARAM_LONG(height)
+		Z_PARAM_LONG(src_format)
+		Z_PARAM_LONG(src)
+		Z_PARAM_LONG(src_pitch)
+		Z_PARAM_LONG(dst_format)
+		Z_PARAM_LONG(dst)
+		Z_PARAM_LONG(dst_pitch)
+	ZEND_PARSE_PARAMETERS_END();
+
+	RETURN_BOOL(SDL_ConvertPixels((int) width, (int) height, (SDL_PixelFormat) src_format, (const void *) (uintptr_t) src, (int) src_pitch, (SDL_PixelFormat) dst_format, (void *) (uintptr_t) dst, (int) dst_pitch));
+}
+
 ZEND_FUNCTION(SDL_SetSurfaceAlphaMod)
 {
 	zval *surface_zv;

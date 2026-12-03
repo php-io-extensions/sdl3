@@ -645,6 +645,12 @@ function SDL_ClearError(): bool {}
 
 function SDL_GetVersion(): int {}
 
+/**
+ * Copies $len bytes from the address $src to the address $dst and answers $dst. Both addresses are trusted; address 0
+ * with $len above 0 is a ValueError.
+ */
+function SDL_memcpy(int $dst, int $src, int $len): int {}
+
 function SDL_SetHint(string $name, string $value): bool {}
 
 function SDL_PumpEvents(): void {}
