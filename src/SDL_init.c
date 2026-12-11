@@ -466,6 +466,17 @@ ZEND_FUNCTION(SDL_EventEnabled)
 	RETURN_BOOL(SDL_EventEnabled((Uint32) type));
 }
 
+ZEND_FUNCTION(SDL_RegisterEvents)
+{
+	zend_long numevents;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(numevents)
+	ZEND_PARSE_PARAMETERS_END();
+
+	RETURN_LONG((zend_long) SDL_RegisterEvents((int) numevents));
+}
+
 void sdl3_register_SDL_init(int module_number)
 {
 	zend_register_functions(NULL, ext_functions, NULL, MODULE_PERSISTENT);

@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-10
+
+* **`SDL_PIXELFORMAT_XRGB8888`, `XBGR8888`, `ARGB8888`, `ABGR8888`** bound (SDL_pixels.h, in 3.2): the packed 32-bit formats, one word a pixel, as DRM names them. A window surface is lent in one of them. `SurfaceBytesTest` checks that `ARGB8888` and `ABGR8888` are the byte-order names that match on the machine and that each lays a pixel out as one little-endian word; `WindowSurfaceTest` checks a window surface's format is one of the four. The tests read native memory with ext-posi (`posi_mem_alloc`, `posi_mem_read`, `posi_mem_free`) in place of ext-fb, which is gone; `tests/Pest.php` stops when ext-posi is not loaded. The whole suite: 131 passed, 16 skipped, 1703 assertions on Homebrew PHP 8.4 NTS; 135 passed, 12 skipped, 1717 assertions on ZTS. On x86_64 Ubuntu 24.04 under X11 (runtime SDL 3.4.15) the new tests pass on NTS and ZTS; the suite is 128 passed, 17 skipped on NTS and 129 passed, 16 skipped on ZTS, with `HooksTest`'s GL context and `InitTest`'s audio subsystem failing in that SSH session. [bindings](api/bindings.md)
+
+## 2026-12-09
+
+* **`SDL_RegisterEvents`** bound 1:1 (SDL_events.h, in 3.2) in `stubs/SDL_init.stub.php`, with the constants `SDL_EVENT_USER` and `SDL_EVENT_LAST`. No refusal: SDL answers 0 for a count of 0 or less. Measured: the call whose count passes `SDL_EVENT_LAST` still answers a type, and every call after it answers 0. `tests/RegisterEventsTest.php` registers two runs of types, reads the exhausted answer in a child process, pushes and polls a registered type, and on a ZTS PHP with ext-parallel pushes one from a second thread 150 ms into a 2 s `SDL_WaitEventTimeout` on the first, which returns it. Those four, `EventTest` and `SurfaceTest` pass on Homebrew PHP 8.4 NTS (the thread test skipped) and ZTS, and on x86_64 Ubuntu 24.04 under X11 with PHP 8.4 NTS and ZTS. The rest of the suite was not the gate: 26 tests there need `FbBuffer`, which neither Homebrew PHP has loaded. [bindings](api/bindings.md)
+
 ## 2026-12-03
 
 * **`SDL_ConvertPixels`** bound 1:1 (SDL_surface.h, in 3.2) in `stubs/SDL_surface.stub.php`, after `SDL_ConvertSurface`: `$width` by `$height` pixels from one trusted address to another, each with its format and row pitch; formats are ints, as `SDL_ConvertSurface` takes them. No refusal: SDL answers false with "Parameter 'src' is invalid" or "Parameter 'dst' is invalid" for the address 0, and does not crash under libgmalloc. `tests/ConvertPixelsTest.php` converts a 2x2 RGBA32 surface into a 4x2 BGRA32 one at its own pitch and reads B, G, R, A and the columns it left alone, and checks SDL's answer for the address 0 on each side. [bindings](api/bindings.md)

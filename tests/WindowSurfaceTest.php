@@ -78,3 +78,12 @@ it('asks whether a claimed window supports each GPU present mode', function (): 
     SDL_ReleaseWindowFromGPUDevice(gpu(), $window);
     SDL_DestroyWindow($window);
 });
+
+it('lends the window surface in one of the packed 32-bit formats', function (): void {
+    $window = hiddenWindow();
+    $surface = SDL_GetWindowSurface($window);
+
+    expect($surface->format())->toBeIn([SDL_PIXELFORMAT_XRGB8888, SDL_PIXELFORMAT_XBGR8888, SDL_PIXELFORMAT_ARGB8888, SDL_PIXELFORMAT_ABGR8888]);
+
+    SDL_DestroyWindow($window);
+});

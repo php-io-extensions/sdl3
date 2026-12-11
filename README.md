@@ -62,7 +62,7 @@ SDL_WriteIO($io, $bytes, strlen($bytes));
 SDL_CloseIO($io);
 ```
 
-`SDL_ReadIO($io, $ptr, $size)` reads into the address `$ptr` (an ext-fb buffer's `pointer()`, say) and returns the count read, shorter at the end of the stream. `SDL_WriteIO` throws `ValueError` when `$size` is larger than the string. `SDL_CreateSurfaceFrom()` with a string keeps that string alive until `SDL_DestroySurface()`, because SDL does not copy the pixels.
+`SDL_ReadIO($io, $ptr, $size)` reads into the address `$ptr` (ext-posi's `posi_mem_alloc()`, say) and returns the count read, shorter at the end of the stream. `SDL_WriteIO` throws `ValueError` when `$size` is larger than the string. `SDL_CreateSurfaceFrom()` with a string keeps that string alive until `SDL_DestroySurface()`, because SDL does not copy the pixels.
 
 ## Hit tests
 
@@ -128,8 +128,8 @@ $fence = SDL_SubmitGPUCommandBufferAndAcquireFence($commands);
 SDL_WaitForGPUFences($device, true, [$fence], 1);
 
 $io = SDL_IOFromConstMem(SDL_MapGPUTransferBuffer($device, $transfer, false), 16);
-$pixels = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), 4, 1); // ext-fb
-SDL_ReadIO($io, $pixels->pointer(), 16); // $pixels->bytes(): four pixels of "\x00\xff\x00\xff"
+$pixels = posi_mem_alloc(16); // ext-posi
+SDL_ReadIO($io, $pixels, 16); // posi_mem_read($pixels, 16): four pixels of "\x00\xff\x00\xff"
 SDL_CloseIO($io);
 SDL_UnmapGPUTransferBuffer($device, $transfer);
 

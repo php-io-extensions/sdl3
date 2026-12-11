@@ -6,6 +6,10 @@ if (! extension_loaded('sdl3')) {
     throw new RuntimeException('The sdl3 extension is not loaded; run ./install-macos.sh or ./install-debian-trixie.sh');
 }
 
+if (! extension_loaded('posi')) {
+    throw new RuntimeException('The tests read native memory with ext-posi, which is not loaded; build php-io-extensions/posi');
+}
+
 /** Video up once for the whole run; SDL_Quit() runs at shutdown. */
 function video(): void
 {
@@ -147,13 +151,15 @@ function readMapped(SDL_GPUTransferBuffer $buffer, int $size): string
     return $bytes;
 }
 
-/** $size bytes read with SDL_ReadIO into an ext-fb buffer, which gives the address it writes to. */
+/** $size bytes read with SDL_ReadIO into ext-posi memory, which gives the address it writes to. */
 function readIO(SDL_IOStream $io, int $size): string
 {
-    $into = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), max(1, intdiv($size + 3, 4)), 1);
-    $got = SDL_ReadIO($io, $into->pointer(), $size);
+    $into = posi_mem_alloc(max(1, $size));
+    $got = SDL_ReadIO($io, $into, $size);
+    $bytes = posi_mem_read($into, $got);
+    posi_mem_free($into);
 
-    return substr($into->bytes(), 0, $got);
+    return $bytes;
 }
 
 /**

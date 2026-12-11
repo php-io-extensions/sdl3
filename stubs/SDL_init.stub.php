@@ -310,6 +310,18 @@ const SDL_EVENT_FINGER_DOWN = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue SDL_EVENT_USER
+ */
+const SDL_EVENT_USER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue SDL_EVENT_LAST
+ */
+const SDL_EVENT_LAST = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue SDL_BUTTON_LEFT
  */
 const SDL_BUTTON_LEFT = UNKNOWN;
@@ -667,3 +679,6 @@ function SDL_PushEvent(SDL_Event $event): bool {}
 function SDL_SetEventEnabled(int $type, bool $enabled): void {}
 
 function SDL_EventEnabled(int $type): bool {}
+
+/** The first of $numevents event types set aside for the caller, from SDL_EVENT_USER up. SDL answers 0 for a count of 0 or less, and for every call once the types it has handed out pass SDL_EVENT_LAST (measured: the call that passes it still answers a type). */
+function SDL_RegisterEvents(int $numevents): int {}

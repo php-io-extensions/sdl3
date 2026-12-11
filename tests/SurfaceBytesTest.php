@@ -54,14 +54,16 @@ it('writes through a stream over memory', function (): void {
 });
 
 it('takes pixels from an address', function (): void {
-    $buffer = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), 2, 2);
-    $buffer->fill(0x10203040);
-    $surface = SDL_CreateSurfaceFrom(2, 2, SDL_PIXELFORMAT_RGBA32, $buffer->pointer(), 8);
+    $pixels = str_repeat("\x40\x30\x20\x10", 4);
+    $buffer = posi_mem_alloc(16);
+    posi_mem_write($buffer, $pixels);
+    $surface = SDL_CreateSurfaceFrom(2, 2, SDL_PIXELFORMAT_RGBA32, $buffer, 8);
 
-    expect(surfaceBytes($surface))->toBe($buffer->bytes());
+    expect(surfaceBytes($surface))->toBe($pixels);
 
     SDL_DestroySurface($surface);
-})->skip(! class_exists(FbBuffer::class), 'needs ext-fb for a native address');
+    posi_mem_free($buffer);
+});
 
 it('updates a window surface', function (): void {
     $window = hiddenWindow();
@@ -128,4 +130,28 @@ it('fills and copies the 24- and 16-bit formats byte for byte', function (int $f
     'BGR24' => [SDL_PIXELFORMAT_BGR24, 3],
     'RGB565' => [SDL_PIXELFORMAT_RGB565, 2],
     'BGR565' => [SDL_PIXELFORMAT_BGR565, 2],
+]);
+
+it('names the packed 32-bit formats by the word, so each is the byte-order name that matches on this machine', function (): void {
+    $little = pack('S', 1) === "\x01\x00";
+
+    expect(SDL_PIXELFORMAT_ARGB8888)->toBe($little ? SDL_PIXELFORMAT_BGRA32 : SDL_PIXELFORMAT_ARGB32)
+        ->and(SDL_PIXELFORMAT_ABGR8888)->toBe($little ? SDL_PIXELFORMAT_RGBA32 : SDL_PIXELFORMAT_ABGR32)
+        ->and(SDL_PIXELFORMAT_XRGB8888)->not->toBe(SDL_PIXELFORMAT_ARGB8888)
+        ->and(SDL_PIXELFORMAT_XBGR8888)->not->toBe(SDL_PIXELFORMAT_ABGR8888);
+});
+
+it('lays a packed 32-bit pixel out as one little-endian word', function (int $format, int $word, string $bytes): void {
+    $surface = SDL_CreateSurfaceFrom(1, 1, $format, "\0\0\0\0", 4);
+
+    SDL_FillSurfaceRect($surface, null, $word);
+
+    expect(substr(surfaceBytes($surface), 0, 3))->toBe($bytes);
+
+    SDL_DestroySurface($surface);
+})->with([
+    'XRGB8888' => [SDL_PIXELFORMAT_XRGB8888, 0x00112233, "\x33\x22\x11"],
+    'XBGR8888' => [SDL_PIXELFORMAT_XBGR8888, 0x00112233, "\x33\x22\x11"],
+    'ARGB8888' => [SDL_PIXELFORMAT_ARGB8888, 0x44112233, "\x33\x22\x11"],
+    'ABGR8888' => [SDL_PIXELFORMAT_ABGR8888, 0x44112233, "\x33\x22\x11"],
 ]);

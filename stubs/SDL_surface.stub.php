@@ -121,6 +121,30 @@ const SDL_PIXELFORMAT_BGR565 = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue SDL_PIXELFORMAT_XRGB8888
+ */
+const SDL_PIXELFORMAT_XRGB8888 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue SDL_PIXELFORMAT_XBGR8888
+ */
+const SDL_PIXELFORMAT_XBGR8888 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue SDL_PIXELFORMAT_ARGB8888
+ */
+const SDL_PIXELFORMAT_ARGB8888 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue SDL_PIXELFORMAT_ABGR8888
+ */
+const SDL_PIXELFORMAT_ABGR8888 = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue SDL_BLENDMODE_NONE
  */
 const SDL_BLENDMODE_NONE = UNKNOWN;
