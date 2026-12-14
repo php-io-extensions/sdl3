@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-14
+
+* **`SDL_SCANCODE_NONUSBACKSLASH`** bound (SDL_scancode.h, in 3.2): the key an ISO keyboard has between left Shift and Z, which topside's input names `IntlBackslash`. [bindings](api/bindings.md)
+
 ## 2026-12-10
 
 * **`SDL_PIXELFORMAT_XRGB8888`, `XBGR8888`, `ARGB8888`, `ABGR8888`** bound (SDL_pixels.h, in 3.2): the packed 32-bit formats, one word a pixel, as DRM names them. A window surface is lent in one of them. `SurfaceBytesTest` checks that `ARGB8888` and `ABGR8888` are the byte-order names that match on the machine and that each lays a pixel out as one little-endian word; `WindowSurfaceTest` checks a window surface's format is one of the four. The tests read native memory with ext-posi (`posi_mem_alloc`, `posi_mem_read`, `posi_mem_free`) in place of ext-fb, which is gone; `tests/Pest.php` stops when ext-posi is not loaded. The whole suite: 131 passed, 16 skipped, 1703 assertions on Homebrew PHP 8.4 NTS; 135 passed, 12 skipped, 1717 assertions on ZTS. On x86_64 Ubuntu 24.04 under X11 (runtime SDL 3.4.15) the new tests pass on NTS and ZTS; the suite is 128 passed, 17 skipped on NTS and 129 passed, 16 skipped on ZTS, with `HooksTest`'s GL context and `InitTest`'s audio subsystem failing in that SSH session. [bindings](api/bindings.md)

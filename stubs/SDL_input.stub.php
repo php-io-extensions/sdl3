@@ -837,6 +837,12 @@ const SDL_SCANCODE_APPLICATION = UNKNOWN;
 const SDL_SCANCODE_CLEAR = UNKNOWN;
 
 /**
+ * @var int
+ * @cvalue SDL_SCANCODE_NONUSBACKSLASH
+ */
+const SDL_SCANCODE_NONUSBACKSLASH = UNKNOWN;
+
+/**
  * An SDL gamepad. SDL counts opens of a device and hands back the same pointer; this handle
  * counts them too and is released at the last SDL_CloseGamepad, or when the gamepad
  * subsystem goes down. An address other than null is trusted: the binding does not check
